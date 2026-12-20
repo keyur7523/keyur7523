@@ -1,136 +1,104 @@
 # Keyur Pawaskar
 
-**Software Engineer — AI systems & full-stack.** I build LLM agents that ship into real workflows, and the evaluation, observability, and access-control layers that make them trustworthy enough to run in production.
+I'm a software engineer based in Fresno, California. I work on applied AI, machine learning, and the software that makes these systems useful in practice.
 
-Right now I'm the developer inside a cardiovascular practice, where the AI platform I built is used daily by clinicians — it cut a 20-minute manual documentation workflow to 2–3 minutes.
+Currently, I'm the sole developer of an AI-assisted documentation platform at a cardiovascular clinic. Outside of work, I spend a fair amount of time implementing machine learning algorithms from scratch, reading about how they work, and running small experiments to see where they break.
 
----
+Previously, I worked on data processing and automation at YouGov. I have a master's in Computer Science from California State University, Fresno, where I also worked as a graduate research assistant.
 
-## What I Focus On
+[Website](https://keyur-portfolio-psi.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/keyur-pawaskar/) · [X](https://x.com/keyur_pawa13430)
 
-- **Agent systems** — tool-calling loops, multi-step orchestration, RAG and retrieval
-- **Evaluation & reliability** — automated eval harnesses, trajectory vs. outcome scoring, regression and hallucination detection, cost/latency telemetry
-- **Production guarantees** — authorization, audit trails, human-in-the-loop approval, graceful fallback
+## What I'm working on
 
-Most AI demos answer *"can it do the thing?"* I'm more interested in *"how do we know it did it correctly, and what happens when it doesn't?"*
+At the clinic, I built HAVA, a system that helps doctors dictate and edit clinical notes, review transcription errors, and process incoming medical documents. Four providers and four scribes use it across roughly 60 patient notes a day.
 
----
+A few things I've worked on there:
 
-## Experience
+- Live speech recognition and voice editing inside an existing electronic health record system, integrated through a Chrome extension without access to an API.
+- A transcription review system that compares two transcriptions of the same recording and checks medication names against patient records and a vocabulary of over 12,000 medications.
+- A document processing pipeline that runs vision-language models on a local GPU. Of 2,146 incoming scans, approximately 87% were filed automatically.
+- A workflow that tracks clinical notes from dictation through signature, with staff assignments, deadlines, and reminders.
 
-### Full-Stack Developer (AI-Focused) — Heart, Artery & Vein Center of Fresno
-*Aug 2025 – Present · Fresno, CA*
+One interesting problem was figuring out where one document ends and the next begins in a batch of scanned medical forms. A model would occasionally read the same handwritten name differently on consecutive pages, splitting a single document into two. Using the structure and sequence of the forms turned out to be a more reliable way to group them.
 
-The only developer at a cardiovascular practice, building AI systems that clinical staff use every day.
+A lot of my work involves problems like this.
 
-- Designed and shipped a **clinical AI scribe** — OpenAI speech-to-text with a MongoDB-backed correction system, three-tier paraphrasing via LangChain + GPT-4 Turbo, and SOAP-formatted note generation. **Cut a 20-minute manual workflow to 2–3 minutes.**
-- Built a **Chrome extension (Manifest V3) that automates a legacy, API-less EHR** — reverse-engineered its nested framesets and undocumented client functions, and bridged Chrome's content-script isolation with a CSP-compliant page-context injector to drive multi-step workflows directly in the DOM.
-- Automated a daily chart-review workflow: pulls the next-day schedule, opens each chart, detects unsigned provider notes, and exports a PDF worklist — replacing a manual per-chart audit.
-- Built fault-tolerant Python/Flask services with async workers, queue-based execution, and S3-backed storage, plus telemetry and audit logs for observability and accountability.
+## Selected projects
 
-### Graduate Research Assistant, Hibiki AI — California State University, Fresno
-*Jan 2025 – May 2025 · Fresno, CA*
+### [Catalog Search](https://github.com/keyur7523/catalog_search_mcp)
 
-- Developed React operational interfaces for interacting with distributed backend services
-- Designed secure, reliable communication patterns between frontend clients and backend systems
-- Refactored the client architecture to support faster iteration, **cutting feature delivery time 30%**
+An experiment in search relevance over 43,000 product listings from Wayfair.
 
-### Python Developer — YouGov
-*Sep 2021 – Jul 2023 · Mumbai, India*
+I started with vector search, then added keyword search (BM25), reciprocal rank fusion, and a cross-encoder for reranking.
 
-- Built and maintained survey application systems in Gryphon (a Python-based proprietary tool) and JavaScript for enterprise clients
-- Built automation tooling that **reduced manual coding from 6–20 hours to single-click operations**
-- Optimized internal data pipelines with asynchronous processing and caching; designed reusable modules to improve consistency across projects
-- Worked with cross-functional client teams to translate business requirements into technical specifications
+On 379 human-labeled queries, the percentage of searches returning an exact match in the top 10 went from 77.0% to 87.6%. Reranking twice as many candidates improved that to 87.9%, so I kept the smaller configuration as the default.
 
----
+The search engine is also available as an MCP server.
 
-## Education
+### [Chest X-Ray Classification](https://github.com/keyur7523/chest-xray-pneumonia)
 
-**MS, Computer Science** — California State University, Fresno · 2023–2025 · GPA 3.91/4.0  
-**BE, Information Technology** — K. J. Somaiya Institute, Mumbai University · 2016–2020
+A study of how much pretraining helps when working with a relatively small medical imaging dataset.
 
----
+I trained and compared four models on pediatric chest X-rays, ranging from a small convolutional network to a fine-tuned ResNet-18. I also implemented Grad-CAM to investigate what parts of the images influenced the predictions.
 
-## Projects
+The fine-tuned model achieved a test ROC-AUC of 0.970. It identified all 390 pneumonia cases, but also incorrectly flagged 94 of the 234 normal images.
 
-### [Northwind Support Agent](https://github.com/keyur7523/rag-assistant) — Multi-Tool AI Agent with Automated Evaluation
+The most interesting part of this project was understanding why performance changed so much between the validation and test sets.
 
-A customer-support agent that chains its own tools — SQLite order lookups, RAG policy search over Chroma, and drafted replies — to resolve requests end to end.
+### [Northwind Support Agent](https://github.com/keyur7523/rag-assistant)
 
-- Built on a Claude **tool-calling loop** that decides which tool to reach for and when
-- **Automated eval harness** scoring *trajectory* (right steps) and *outcome* (right answer) separately — 18/18 passing
-- Served behind FastAPI with structured tool contracts, versioned schemas, and reproducible eval runs
+A customer support agent that can look up orders, search company policies, calculate return deadlines, and draft replies for human review.
 
-### [Delegate](https://github.com/keyur7523/delegate) — Transparent Agent Authorization for Gmail & Calendar &nbsp;·&nbsp; [live](https://delegate-client.vercel.app)
+I built an evaluation suite with 18 test cases that checks two things independently:
 
-An AI assistant you can actually give real permissions to. Every action is visible, scopes are revocable mid-session, and high-risk actions require explicit approval.
+- Did the agent use the right tools?
+- Did it arrive at the right answer?
 
-- **Classifier-gated execution** — every tool call is risk-scored; high-risk calls block on step-up auth over SSE
-- **Scope enforcement is server-side**, so it holds even if the model ignores its system prompt
-- Multi-provider agent runtime (Anthropic / OpenAI / Gemini) on one unified tool-calling loop; BYOK, no credentials persisted server-side
-- React 19 + TypeScript · Node/Express · direct Google OAuth 2.0 · 10 REST tools · 8 SSE event types
+An agent can correctly guess the status of an order without ever looking it up. I wanted the evaluation to catch that.
 
-### [ProbeKit](https://github.com/keyur7523/probekit) — Behavioral Evaluation Toolkit for LLM Prompts &nbsp;·&nbsp; [live](https://probekit.vercel.app)
+### [ProbeKit](https://github.com/keyur7523/probekit)
 
-- Multi-model evaluation engine with cost/latency tracking across GPT, Claude, and Ollama
-- Evaluators for instruction adherence, hallucination, stability, refusal behavior, and format consistency
-- Regression detection and version-comparison dashboards with human-annotation accuracy tracking
+A toolkit for running experiments across language models, comparing prompts, and evaluating the resulting outputs.
 
-### [PromptLab](https://github.com/keyur7523/promptLab) — LLM Experimentation & Evaluation Platform &nbsp;·&nbsp; [live](https://prompt-lab-gold.vercel.app/)
+One experiment involved checking an LLM-based hallucination evaluator against 80 human-labeled examples. The original evaluator caught 7 of 19 hallucinations. After a few changes, it caught all 19, although false positives increased from 9 to 12.
 
-- Deterministic A/B experimentation with real-time SSE streaming and structured feedback capture
-- End-to-end observability — structured logging with trace IDs, per-request cost tracking, live token/latency/spend dashboards
-- Rust microservice for sub-1ms token estimation with automatic Python fallback
-- FastAPI · PostgreSQL · Redis · React
+Both versions were evaluated on the same examples used to investigate the errors. A fresh set of examples would give a better estimate of how well the changes generalize.
 
-### [Koda](https://github.com/keyur7523/koda) — AI Coding Agent &nbsp;·&nbsp; [live](https://koda-tau.vercel.app/)
+### [Koda](https://github.com/keyur7523/koda)
 
-- Multi-phase orchestration (understand → plan → execute → approve) with a recursive tool-use loop across 7 tools
-- Agent reasoning streamed over FastAPI WebSockets at sub-second latency
-- Cost-optimized model routing cut LLM API spend ~40%; human-in-the-loop review keeps every action reversible
+A coding agent that explores a repository, plans changes, and proposes edits across files.
 
-### [AuthZ](https://github.com/keyur7523/authz) — Authorization & Approval Workflow Platform &nbsp;·&nbsp; [live](https://authz-liard.vercel.app/)
+I was particularly interested in how much visibility a developer should have into what an agent is doing. Koda streams tool calls to the interface and presents proposed changes as a diff for review before writing them to disk.
 
-- Two-layer authorization: RBAC (roles → permissions) plus a JSON **policy engine** (PBAC) with deny-override-allow and default-deny
-- Multi-tenant isolation via org scoping, immutable audit logging, and a full approval workflow state machine
-- JWT with 15-min access tokens and rotating refresh tokens (SHA-256 hashed, invalidated on logout)
-- FastAPI · async SQLAlchemy 2.0 · PostgreSQL · React 19
+Built with Python, FastAPI, React, TypeScript, and WebSockets.
 
----
+## Learning machine learning from the ground up
 
-## Also Shipped
+I maintain a collection of [implementations and notebooks](https://github.com/keyur7523/deeplearning) where I work through machine learning concepts by building them.
 
-| | |
-|---|---|
-| **[CollabCanvas](https://github.com/keyur7523/collabcanvas)** · [live](https://collabcanvas-tau.vercel.app/) | Real-time collaborative canvas — Yjs CRDT over authenticated WebSockets, live cursors and presence |
-| **[HireTrack](https://github.com/keyur7523/hiretrack)** · [live](https://hiretrack-puce.vercel.app/) | Multi-tenant hiring platform — granular RBAC, Redis idempotency, audit logging, async Postgres |
-| **[DeepSearch](https://github.com/keyur7523/deep-search)** · [live](https://deep-search-two.vercel.app/) | Agentic research assistant — task-DAG planning, parallel retrieval, cited synthesis |
-| **[Verbatim](https://github.com/keyur7523/verbaTim)** | Evaluation case study measuring and stabilizing verbosity drift across multi-turn LLM conversations |
-| **[docr](https://github.com/keyur7523/docr)** | Local VLM OCR for messy documents — handwriting, diagrams, mixed layouts |
-| **[Ember](https://github.com/keyur7523/ember)** | Self-hosted LLM inference on NVIDIA DGX Spark |
+I started with linear regression and gradient descent in NumPy, then moved on to neural networks, backpropagation, decision trees, language models, and convolutional networks.
 
----
+I like implementing something by hand first, comparing it with a library implementation, and understanding where the differences come from.
 
-## Tech Stack
+A recent example is [Disaster Tweets](https://github.com/keyur7523/disaster-tweets), where I compared logistic regression against a small neural network for text classification. On the validation set, the simpler model was just as competitive.
 
-**Languages**  
-Python · TypeScript · JavaScript · SQL · Rust (microservice)
+## Other things I've built
 
-**Backend**  
-FastAPI · Flask · Node.js · Express · NestJS · REST · SSE/WebSockets
+- [Delegate](https://github.com/keyur7523/delegate) — An authorization layer that lets users control what an AI agent can do with their Gmail and Calendar.
+- [AuthZ](https://github.com/keyur7523/authz) — A backend service for role-based and policy-based access control.
+- [PromptLab](https://github.com/keyur7523/promptLab) — A workspace for comparing prompts across language models, tracking cost, latency, and responses.
 
-**Frontend**  
-React · Next.js · Tailwind CSS
+## Tools I use
 
-**AI/ML**  
-LLM APIs (Anthropic, OpenAI, Gemini) · RAG & vector search (Chroma) · LangChain · agent evaluation
+- **Languages** — Python, TypeScript, JavaScript, SQL
+- **Machine learning** — PyTorch, NumPy, scikit-learn, pandas, Hugging Face
+- **AI systems** — LangChain, LangGraph, vLLM, NVIDIA Riva, MCP
+- **Backend** — FastAPI, Flask, PostgreSQL, MongoDB, Redis
+- **Frontend** — React, Next.js, Chrome Extensions
+- **Infrastructure** — Docker, AWS, GitHub Actions, Linux
 
-**Infra & Data**  
-PostgreSQL · MongoDB · Redis · AWS · Docker · CI/CD
+## Currently interested in
 
----
+Information retrieval, language model evaluation, deep learning, and building reliable AI systems for real-world applications.
 
-## Reach Me
-
-[Portfolio](https://keyur-portfolio-psi.vercel.app) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/keyur-pawaskar-7b05b6169) &nbsp;·&nbsp; codekeyur7523@gmail.com
+I'm also open to software engineering, applied AI, and machine learning opportunities in the US.
