@@ -23,7 +23,7 @@ One interesting problem was figuring out where one document ends and the next be
 
 A lot of my work involves problems like this.
 
-## Selected projects
+## Projects
 
 ### [Catalog Search](https://github.com/keyur7523/catalog_search_mcp)
 
