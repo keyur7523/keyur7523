@@ -72,7 +72,7 @@ I was particularly interested in how much visibility a developer should have int
 
 Built with Python, FastAPI, React, TypeScript, and WebSockets.
 
-## Learning machine learning from the ground up
+## Machine learning from scratch
 
 I maintain a collection of [implementations and notebooks](https://github.com/keyur7523/deeplearning) where I work through machine learning concepts by building them.
 
